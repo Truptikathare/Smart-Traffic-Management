@@ -1,6 +1,6 @@
 // Minimal Node.js HTTP server. It compiles and invokes the C++ DAA backend.
 const http=require("http"),fs=require("fs"),path=require("path"),{spawnSync,execFileSync}=require("child_process");
-const ROOT=__dirname,PORT=process.env.PORT | | 3000,bin=path.join(ROOT,process.platform==="win32"?"algorithms.exe":"algorithms");
+const ROOT=__dirname,PORT=process.env.PORT || 3000,bin=path.join(ROOT,process.platform==="win32"?"algorithms.exe":"algorithms");
 try{execFileSync(process.platform==="win32"?"g++":"g++",["-std=c++17",path.join(ROOT,"algorithms.cpp"),"-O2","-o",bin],{stdio:"inherit"});}
 catch(e){console.error("C++ compilation failed. Install a C++ compiler (g++/MinGW) and try again.");process.exit(1);}
 function run(args,input){const r=spawnSync(bin,args,{input,encoding:"utf8"});if(r.error||r.status!==0)throw new Error(r.stderr||"C++ process failed");if(r.stdout.startsWith("ERROR"))throw new Error(r.stdout);return JSON.parse(r.stdout);}
