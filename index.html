@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartFlow | Traffic Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">↗</span><div><b>SmartFlow</b><small>TRAFFIC INTELLIGENCE</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-view="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav" data-view="traffic">◉ <span>Traffic Monitoring</span></button>
+    <button class="nav" data-view="routes">⌁ <span>Route Optimization</span></button>
+    <button class="nav" data-view="signals">🚦 <span>Signal Management</span></button>
+    <button class="nav" data-view="analysis">▥ <span>Algorithm Analysis</span></button>
+    <div class="sidebar-bottom"><div class="live-dot"></div><span>Simulation mode active</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">SMART CITY / CONTROL CENTER</div><h1 id="pageTitle">Traffic Dashboard</h1></div>
+      <div class="top-right"><span class="status"><i></i> SYSTEM ONLINE</span><div class="avatar">SF</div></div>
+    </header>
+
+    <section class="view active" id="dashboard">
+      <div class="welcome"><div><div class="eyebrow light">LIVE OVERVIEW</div><h2>Smarter routes. Smoother roads.</h2><p>Monitor simulated traffic, optimize routes and manage junction signals from one place.</p></div><div class="welcome-art">🚦</div></div>
+      <div class="stats">
+        <article class="stat"><span>Total Junctions</span><strong id="junctionCount">6</strong><small>In the road network</small></article>
+        <article class="stat"><span>Road Connections</span><strong id="roadCount">9</strong><small>Weighted graph edges</small></article>
+        <article class="stat"><span>High Congestion</span><strong id="highCount">2</strong><small>Roads needing attention</small></article>
+        <article class="stat"><span>System Status</span><strong class="green-text">Active</strong><small>Simulation running</small></article>
+      </div>
+      <div class="grid-two">
+        <article class="panel"><div class="panel-head"><div><h3>Road Network</h3><p>Illustrative connections between junctions</p></div><span class="tag">GRAPH VIEW</span></div><div id="network" class="network"></div><div class="legend"><span><i class="green"></i> Low</span><span><i class="yellow"></i> Medium</span><span><i class="red"></i> High</span></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Congestion Overview</h3><p>Traffic density by road</p></div></div><div id="congestionBars" class="bars"></div></article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><h3>How the system works</h3><p>DAA techniques used in this project</p></div></div><div class="algorithm-cards">
+        <div><b>Dijkstra</b><span>Shortest travel-time route</span></div><div><b>Greedy</b><span>Prioritize urgent traffic</span></div><div><b>Merge Sort</b><span>Rank roads by congestion</span></div><div><b>Backtracking</b><span>Find valid signal phases</span></div>
+      </div></article>
+    </section>
+
+    <section class="view" id="traffic">
+      <div class="section-intro"><h2>Traffic Monitoring</h2><p>Adjust simulated traffic density and observe congestion levels.</p></div>
+      <article class="panel"><div class="panel-head"><div><h3>Traffic density inputs</h3><p>Enter a value from 0 to 100 for each road.</p></div><button class="btn secondary" id="resetTraffic">Reset values</button></div><div id="trafficInputs" class="traffic-inputs"></div><button class="btn primary" id="updateTraffic">Update traffic status</button><div id="trafficMessage" class="message"></div></article>
+    </section>
+
+    <section class="view" id="routes">
+      <div class="section-intro"><h2>Route Optimization</h2><p>Find the minimum travel-time path using Dijkstra's shortest path algorithm.</p></div>
+      <article class="panel"><div class="route-form"><label>Source junction<select id="source"></select></label><label>Destination junction<select id="destination"></select></label><button class="btn primary" id="findRoute">Find optimal route</button></div><div id="routeResult" class="result-placeholder">Choose two different junctions and calculate a route.</div></article>
+      <article class="panel"><div class="panel-head"><div><h3>Road network edges</h3><p>Travel-time weights are simulated minutes.</p></div></div><div id="edgeTable"></div></article>
+    </section>
+
+    <section class="view" id="signals">
+      <div class="section-intro"><h2>Signal Management</h2><p>Allocate green-light time based on traffic demand using a greedy strategy.</p></div>
+      <article class="panel"><div class="panel-head"><div><h3>Junction signal allocation</h3><p>Illustrative 120-second signal cycle.</p></div><span class="tag">GREEDY ALLOCATION</span></div><div id="signalResults"></div><p class="hint">The allocation gives more green time to approaches with higher simulated traffic density. A minimum green time is reserved for every approach.</p></article>
+      <article class="panel"><div class="panel-head"><div><h3>Conflict-free phase example</h3><p>Backtracking demonstration for four approaches.</p></div></div><button class="btn primary" id="phaseBtn">Generate valid signal phases</button><div id="phaseResult" class="message"></div></article>
+    </section>
+
+    <section class="view" id="analysis">
+      <div class="section-intro"><h2>Algorithm Analysis</h2><p>Observe measured execution time and theoretical complexity.</p></div>
+      <article class="panel"><div class="panel-head"><div><h3>Run algorithm benchmarks</h3><p>Execution times are measured locally by the C++ backend.</p></div><button class="btn primary" id="runBench">Run analysis</button></div><div id="benchResult" class="result-placeholder">Run the analysis to display benchmark results.</div></article>
+      <article class="panel"><div class="panel-head"><div><h3>Complexity reference</h3></div></div><div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>Purpose</th><th>Time complexity</th><th>Space complexity</th></tr></thead><tbody>
+        <tr><td>Dijkstra (min heap)</td><td>Shortest route</td><td>O((V + E) log V)</td><td>O(V + E)</td></tr>
+        <tr><td>Greedy allocation</td><td>Signal timing</td><td>O(n)</td><td>O(n)</td></tr>
+        <tr><td>Merge Sort</td><td>Congestion ranking</td><td>O(n log n)</td><td>O(n)</td></tr>
+        <tr><td>Backtracking</td><td>Valid signal phases</td><td>O(kⁿ) worst case</td><td>O(n)</td></tr>
+      </tbody></table></div></article>
+    </section>
+    <footer>SmartFlow · DAA Lab Project · Simulated traffic network</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
